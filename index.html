@@ -48,7 +48,7 @@
     <div class="checkout-modal"><button class="icon-button modal-close" id="checkoutClose" type="button" aria-label="Close checkout">×</button><span class="eyebrow">ALMOST THERE</span><h2 id="checkoutTitle">Complete your order</h2><p class="muted">Enter sample details to test the checkout tracking flow.</p>
       <form id="checkoutForm">
         <label>Full name<input name="name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
-        <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+() -]{8,18}" placeholder="01XXXXXXXXX"></label>
+        <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="\+?[0-9]{8,15}" placeholder="01XXXXXXXXX"></label>
         <label>Delivery address<textarea name="address" autocomplete="street-address" required minlength="5" placeholder="House, road, area"></textarea></label>
         <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">৳0</strong></div>
         <button class="primary-button full-button" type="submit">Place demo order <span>→</span></button>
