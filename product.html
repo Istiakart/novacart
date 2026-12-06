@@ -29,41 +29,116 @@
   </main>
   <footer>© 2026 NovaCart Demo Store · ClickNova Tracking Lab</footer>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    const products = {
-      "NC-001": {id:"NC-001",name:"Wireless Headphones",price:1490,oldPrice:1890,category:"Electronics",tag:"Best seller",emoji:"🎧",description:"Comfort-fit wireless headphones with clear everyday sound. Designed for music, calls and daily listening."},
-      "NC-002": {id:"NC-002",name:"Minimal Smart Watch",price:2250,oldPrice:2650,category:"Electronics",tag:"New arrival",emoji:"⌚",description:"A clean, modern smart watch look for your daily routine. A simple demo product for ecommerce tracking practice."},
-      "NC-003": {id:"NC-003",name:"Urban Backpack",price:1180,oldPrice:1450,category:"Accessories",tag:"Popular",emoji:"🎒",description:"A lightweight everyday backpack for work, class and travel, with practical storage for your essentials."}
+    
+window.dataLayer = window.dataLayer || [];
+
+const products = {
+  "NC-001": {
+    id:"NC-001",
+    name:"Wireless Headphones",
+    price:1490,
+    oldPrice:1890,
+    category:"Electronics",
+    tag:"Best seller",
+    emoji:"🎧",
+    description:"Comfort-fit wireless headphones with clear everyday sound. Designed for music, calls and daily listening."
+  },
+  "NC-002": {
+    id:"NC-002",
+    name:"Minimal Smart Watch",
+    price:2250,
+    oldPrice:2650,
+    category:"Electronics",
+    tag:"New arrival",
+    emoji:"⌚",
+    description:"A clean, modern smart watch look for your daily routine. A simple demo product for ecommerce tracking practice."
+  },
+  "NC-003": {
+    id:"NC-003",
+    name:"Urban Backpack",
+    price:1180,
+    oldPrice:1450,
+    category:"Accessories",
+    tag:"Popular",
+    emoji:"🎒",
+    description:"A lightweight everyday backpack for work, class and travel, with practical storage for your essentials."
+  }
+};
+
+const id = new URLSearchParams(location.search).get("id") || "NC-001";
+const product = products[id];
+
+const money = n => "৳" + n.toLocaleString("en-BD");
+const status = document.getElementById("status");
+
+if (!product) {
+  document.getElementById("productName").textContent = "Product not found";
+  document.getElementById("productDescription").textContent =
+    "Please return to the shop and choose a product.";
+
+  document.getElementById("addToCart").disabled = true;
+
+} else {
+
+  document.title = product.name + " | NovaCart";
+
+  document.getElementById("productArt").textContent = product.emoji;
+  document.getElementById("productTag").textContent = product.tag;
+  document.getElementById("productName").textContent = product.name;
+  document.getElementById("productDescription").textContent = product.description;
+
+  document.getElementById("productPrice").innerHTML =
+    money(product.price) + ' <span class="old">' +
+    money(product.oldPrice) + '</span>';
+
+  // Add to Cart
+  document.getElementById("addToCart").addEventListener("click", () => {
+
+    const cart = JSON.parse(localStorage.getItem("novacart_cart") || "{}");
+
+    cart[product.id] = cart[product.id] || {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      category: product.category,
+      quantity: 0
     };
-    const id = new URLSearchParams(location.search).get("id") || "NC-001";
-    const product = products[id];
-    const money = n => "৳" + n.toLocaleString("en-BD");
-    const status = document.getElementById("status");
-    if (!product) {
-      document.getElementById("productName").textContent = "Product not found";
-      document.getElementById("productDescription").textContent = "Please return to the shop and choose a product.";
-      document.getElementById("addToCart").disabled = true;
-    } else {
-      document.title = product.name + " | NovaCart";
-      document.getElementById("productArt").textContent = product.emoji;
-      document.getElementById("productTag").textContent = product.tag;
-      document.getElementById("productName").textContent = product.name;
-      document.getElementById("productDescription").textContent = product.description;
-      document.getElementById("productPrice").innerHTML = money(product.price) + ' <span class="old">' + money(product.oldPrice) + '</span>';
-      // Custom event for GTM: create a Custom Event trigger named CE - View Item with event name view_item.
-      const item = {item_id:product.id,item_name:product.name,item_category:product.category,price:product.price,quantity:1};
-      window.dataLayer.push({event:"view_item",ecommerce:{currency:"BDT",value:product.price,items:[item]},content_ids:[product.id],content_name:product.name,content_type:"product",value:product.price,currency:"BDT"});
-      console.log("[Tracking Lab] view_item", product);
-      document.getElementById("addToCart").addEventListener("click", () => {
-        const cart = JSON.parse(localStorage.getItem("novacart_cart") || "{}");
-        cart[product.id] = cart[product.id] || {...product,quantity:0};
-        cart[product.id].quantity += 1;
-        localStorage.setItem("novacart_cart", JSON.stringify(cart));
-        window.dataLayer.push({event:"add_to_cart",ecommerce:{currency:"BDT",value:product.price,items:[item]},content_ids:[product.id],content_name:product.name,content_type:"product",value:product.price,currency:"BDT"});
-        console.log("[Tracking Lab] add_to_cart", product);
-        status.textContent = "Added to cart ✓ Cart saved. Return to shop to view your cart.";
-      });
-    }
+
+    cart[product.id].quantity += 1;
+
+    localStorage.setItem("novacart_cart", JSON.stringify(cart));
+
+    const item = {
+      item_id: product.id,
+      item_name: product.name,
+      price: product.price,
+      quantity: 1
+    };
+
+    window.dataLayer.push({ ecommerce: null });
+
+    window.dataLayer.push({
+      event: "add_to_cart",
+      ecommerce: {
+        currency: "BDT",
+        value: product.price,
+        items: [item]
+      },
+      content_ids: [product.id],
+      content_name: product.name,
+      content_type: "product",
+      value: product.price,
+      currency: "BDT"
+    });
+
+    console.log("[Tracking Lab] add_to_cart", product);
+
+    status.textContent =
+      "Added to cart ✓ Cart saved. Return to shop to view your cart.";
+
+  });
+}
+
   </script>
 </body>
 </html>
