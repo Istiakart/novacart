@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details | NovaCart Demo Store</title>
+  <meta name="description" content="Product details demo page for practicing ecommerce tracking with GTM, GA4 and Meta Pixel.">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NDXGJKRK');</script>
+  <!-- End Google Tag Manager -->
+  <style>
+    :root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--blue:#2563eb;--blue2:#1d4ed8;--bg:#f8fafc}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}button{font:inherit;cursor:pointer}
+    .top{background:#0b1220;color:#dbeafe;text-align:center;padding:9px 16px;font-size:12px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1080px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--blue)}.nav a{color:#344054;text-decoration:none;font-size:14px}
+    main{max-width:1080px;margin:35px auto;padding:0 22px}.back{display:inline-block;color:var(--blue);text-decoration:none;font-weight:700;font-size:14px;margin-bottom:20px}.detail{display:grid;grid-template-columns:1fr 1fr;gap:42px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}.art{min-height:390px;border-radius:14px;display:grid;place-items:center;font-size:150px;background:linear-gradient(135deg,#eff6ff,#dbeafe)}.info{align-self:center}.tag{font-size:11px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px}.info h1{font-size:clamp(28px,4vw,38px);margin:10px 0}.desc{color:var(--muted);line-height:1.7}.price{font-size:27px;font-weight:850;margin:20px 0}.old{font-size:15px;color:#98a2b3;text-decoration:line-through;margin-left:8px}.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:13px 20px;font-weight:750}.primary:hover{background:var(--blue2)}.status{min-height:22px;color:#15803d;font-size:13px;margin-top:12px}.details-note{margin-top:22px;padding:15px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af;font-size:13px;line-height:1.6}footer{text-align:center;color:var(--muted);font-size:12px;padding:26px}
+    @media(max-width:700px){.detail{grid-template-columns:1fr;padding:16px;gap:22px}.art{min-height:260px;font-size:110px}.info{padding:5px}}
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDXGJKRK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="top">NOVACART · PRODUCT DETAILS · TRACKING PRACTICE</div>
+  <header><div class="nav"><div class="brand">Nova<span>Cart</span></div><a href="index.html#products">← Back to shop</a></div></header>
+  <main>
+    <a class="back" href="index.html#products">← All products</a>
+    <section class="detail" id="productDetail" aria-live="polite">
+      <div class="art" id="productArt">🛍️</div>
+      <div class="info"><div class="tag" id="productTag">PRODUCT</div><h1 id="productName">Loading product…</h1><p class="desc" id="productDescription"></p><div class="price" id="productPrice"></div><button class="primary" id="addToCart" type="button">Add to cart</button><div class="status" id="status"></div><div class="details-note">Demo product page for practicing GA4 <strong>view_item</strong> and Meta Pixel <strong>ViewContent</strong>. No payment is processed.</div></div>
+    </section>
+  </main>
+  <footer>© 2026 NovaCart Demo Store · ClickNova Tracking Lab</footer>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    const products = {
+      "NC-001": {id:"NC-001",name:"Wireless Headphones",price:1490,oldPrice:1890,category:"Electronics",tag:"Best seller",emoji:"🎧",description:"Comfort-fit wireless headphones with clear everyday sound. Designed for music, calls and daily listening."},
+      "NC-002": {id:"NC-002",name:"Minimal Smart Watch",price:2250,oldPrice:2650,category:"Electronics",tag:"New arrival",emoji:"⌚",description:"A clean, modern smart watch look for your daily routine. A simple demo product for ecommerce tracking practice."},
+      "NC-003": {id:"NC-003",name:"Urban Backpack",price:1180,oldPrice:1450,category:"Accessories",tag:"Popular",emoji:"🎒",description:"A lightweight everyday backpack for work, class and travel, with practical storage for your essentials."}
+    };
+    const id = new URLSearchParams(location.search).get("id") || "NC-001";
+    const product = products[id];
+    const money = n => "৳" + n.toLocaleString("en-BD");
+    const status = document.getElementById("status");
+    if (!product) {
+      document.getElementById("productName").textContent = "Product not found";
+      document.getElementById("productDescription").textContent = "Please return to the shop and choose a product.";
+      document.getElementById("addToCart").disabled = true;
+    } else {
+      document.title = product.name + " | NovaCart";
+      document.getElementById("productArt").textContent = product.emoji;
+      document.getElementById("productTag").textContent = product.tag;
+      document.getElementById("productName").textContent = product.name;
+      document.getElementById("productDescription").textContent = product.description;
+      document.getElementById("productPrice").innerHTML = money(product.price) + ' <span class="old">' + money(product.oldPrice) + '</span>';
+      // Custom event for GTM: create a Custom Event trigger named CE - View Item with event name view_item.
+      const item = {item_id:product.id,item_name:product.name,item_category:product.category,price:product.price,quantity:1};
+      window.dataLayer.push({event:"view_item",ecommerce:{currency:"BDT",value:product.price,items:[item]},content_ids:[product.id],content_name:product.name,content_type:"product",value:product.price,currency:"BDT"});
+      console.log("[Tracking Lab] view_item", product);
+      document.getElementById("addToCart").addEventListener("click", () => {
+        const cart = JSON.parse(localStorage.getItem("novacart_cart") || "{}");
+        cart[product.id] = cart[product.id] || {...product,quantity:0};
+        cart[product.id].quantity += 1;
+        localStorage.setItem("novacart_cart", JSON.stringify(cart));
+        window.dataLayer.push({event:"add_to_cart",ecommerce:{currency:"BDT",value:product.price,items:[item]},content_ids:[product.id],content_name:product.name,content_type:"product",value:product.price,currency:"BDT"});
+        console.log("[Tracking Lab] add_to_cart", product);
+        status.textContent = "Added to cart ✓ Cart saved. Return to shop to view your cart.";
+      });
+    }
+  </script>
+</body>
+</html>
