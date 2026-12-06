@@ -22,7 +22,14 @@
     return {item_id:p.id,item_name:p.name,item_category:p.category,price:p.price,quantity:quantity};
   }
   function emit(name, items, extra){
-    const payload = {currency:"BDT",value:items.reduce((sum,x)=>sum+x.product.price*x.quantity,0),,items:items.map(x=>itemData(x.product,x.quantity)),...(extra||{})};
+   
+const payload = {
+  currency: "BDT",
+  value: items.reduce((sum, x) => sum + x.product.price * x.quantity, 0),
+  items: items.map(x => itemData(x.product, x.quantity)),
+  ...(extra || {})
+};
+
     window.dataLayer.push({ecommerce:null});
     window.dataLayer.push({event:name,ecommerce:payload});
     console.info("[NovaCart Tracking]",name,payload);
